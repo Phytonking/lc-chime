@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Question Chime for Learning Catalytics",
+  "version": "1.1.0",
+  "description": "Plays a chime and shows a notification when a new Learning Catalytics question goes live. Not affiliated with Pearson.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "notifications",
+    "offscreen",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://learningcatalytics.pearson.com/class_sessions/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Question Chime for Learning Catalytics",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
